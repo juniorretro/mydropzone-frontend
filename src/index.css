@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #FF3B3B;
+  --orange: #FF7A00;
+  --pink: #FF2E93;
+  --purple: #7B2CFF;
+  --blue: #2D6BFF;
+  --dark-blue: #0F1C3F;
+  --yellow: #FFB000;
+  --white: #FFFFFF;
+  --light-gray: #F5F7FA;
+  --grad-main: linear-gradient(135deg, #FF7A00, #FF2E93, #7B2CFF);
+  --grad-btn: linear-gradient(135deg, #FF7A00 0%, #FF2E93 50%, #7B2CFF 100%);
+  --shadow-card: 0 4px 24px rgba(123,44,255,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 40px rgba(123,44,255,0.18), 0 2px 8px rgba(0,0,0,0.10);
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+@layer components {
+  /* Gradient text */
+  .grad-text {
+    background: var(--grad-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient background */
+  .bg-grad {
+    background: var(--grad-btn);
+  }
+
+  /* Button gradient */
+  .btn-grad {
+    background: var(--grad-btn);
+    @apply text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200;
+    box-shadow: 0 4px 20px rgba(255,46,147,0.3);
+  }
+
+  .btn-grad:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,46,147,0.45);
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Status badges */
+  .badge-pending {
+    @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400;
+  }
+
+  .badge-in_progress {
+    @apply bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400;
+  }
+
+  .badge-delivered {
+    @apply bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400;
+  }
+
+  .badge-cancelled {
+    @apply bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-gray-200 dark:bg-gray-700 rounded-lg;
+    background-image: linear-gradient(
+      90deg,
+      transparent 25%,
+      rgba(255,255,255,0.4) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700
+           bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100
+           focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500
+           transition-all duration-200 text-sm;
+  }
+
+  .form-input.error {
+    @apply border-red-400 focus:border-red-400 focus:ring-red-500/20;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  }
+}
+
+/* Leaflet map fixes */
+.leaflet-container {
+  font-family: 'DM Sans', sans-serif !important;
+  z-index: 1;
+}
